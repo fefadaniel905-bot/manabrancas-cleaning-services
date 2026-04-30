@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mana Branca Cleaning Services — Rundu, Namibia</title>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;600;700&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF;
+    --off: #F5F5F7;
+    --dark: #1D1D1F;
+    --mid: #6E6E73;
+    --blue: #0071E3;
+    --blue-hover: #0077ED;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--dark);
+    font-family: 'Figtree', -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dark);
+    letter-spacing: -0.01em;
+  }
+
+  .nav-book {
+    background: var(--blue);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 980px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-book:active { background: var(--blue-hover); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--off);
+    padding: 5rem 1.5rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 10vw, 4.5rem);
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--blue);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--mid);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 320px;
+    margin: 0 auto 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 280px;
+    margin: 0 auto;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: white;
+    padding: 0.95rem 2rem;
+    border-radius: 980px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: background 0.2s, transform 0.18s;
+  }
+
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-secondary {
+    color: var(--blue);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+
+  /* Hero visual */
+  .hero-visual {
+    margin-top: 3rem;
+    font-size: 5rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.03em;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    color: var(--mid);
+    font-weight: 400;
+    margin-top: 0.2rem;
+    line-height: 1.4;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 4rem 1.5rem;
+    background: var(--white);
+  }
+
+  .section-eyebrow {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.03em;
+    text-align: center;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-sub {
+    font-size: 0.85rem;
+    color: var(--mid);
+    text-align: center;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .services-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .service-card {
+    background: var(--off);
+    border-radius: 18px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: transform 0.2s;
+  }
+
+  .service-card:active { transform: scale(0.98); }
+
+  .service-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .service-info { flex: 1; }
+
+  .service-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.01em;
+  }
+
+  .service-desc {
+    font-size: 0.78rem;
+    color: var(--mid);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  /* ── PRICING ── */
+  .pricing {
+    padding: 4rem 1.5rem;
+    background: var(--off);
+  }
+
+  .pricing-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .price-row {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .price-type {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.15rem;
+  }
+
+  .price-sizes {
+    font-size: 0.73rem;
+    color: var(--mid);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .price-amount {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--blue);
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .price-note {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--mid);
+    margin-top: 1rem;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* ── WHY US ── */
+  .why {
+    padding: 4rem 1.5rem;
+    background: var(--white);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .why-card {
+    background: var(--off);
+    border-radius: 18px;
+    padding: 1.2rem;
+  }
+
+  .why-icon { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+
+  .why-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .why-desc {
+    font-size: 0.73rem;
+    color: var(--mid);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* ── BOOK ── */
+  .book {
+    padding: 4rem 1.5rem;
+    background: var(--dark);
+    text-align: center;
+  }
+
+  .book h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+  }
+
+  .book p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn-white {
+    background: var(--white);
+    color: var(--dark);
+    padding: 0.95rem 2rem;
+    border-radius: 980px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: transform 0.18s;
+    margin-bottom: 1rem;
+  }
+
+  .btn-white:active { transform: scale(0.97); }
+
+  .book-email {
+    display: block;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 1rem;
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--off);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-logo {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.3rem;
+  }
+
+  .footer-sub {
+    font-size: 0.72rem;
+    color: var(--mid);
+    font-weight: 300;
+  }
+
+  .footer-sub a {
+    color: var(--mid);
+    text-decoration: none;
+  }
+
+  .powered {
+    font-size: 0.68rem;
+    color: rgba(0,0,0,0.3);
+    margin-top: 1rem;
+  }
+
+  .powered a { color: var(--blue); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mana Branca</div>
+  <a href="https://wa.me/264816616912?text=Hi!%20I%20want%20to%20book%20a%20cleaning%20service%20%F0%9F%A7%B9" class="nav-book" target="_blank">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">📍 Rundu, Namibia</div>
+  <h1>A clean space is<br>a <em>happy place.</em></h1>
+  <p class="hero-sub">Professional cleaning services for homes and offices in Rundu. Reliable, thorough, and stress-free.</p>
+  <div class="hero-actions">
+    <a href="https://wa.me/264816616912?text=Hi!%20I%20want%20to%20book%20a%20cleaning%20service%20%F0%9F%A7%B9%0AType%20of%20cleaning%3A%20%0AHouse%20size%3A%20%0ADate%3A%20" class="btn-primary" target="_blank">📲 Book on WhatsApp</a>
+    <a href="#services" class="btn-secondary">See our services ↓</a>
+  </div>
+  <div class="hero-visual">🧹</div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <span class="stat-num">5</span>
+    <div class="stat-label">Cleaning types offered</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">100%</span>
+    <div class="stat-label">Own materials included</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">N$250</span>
+    <div class="stat-label">Starting price</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-eyebrow">What We Do</div>
+  <h2 class="section-title">Every type of clean,<br>covered.</h2>
+  <p class="section-sub">From quick regular cleans to deep seasonal refreshes — we handle it all.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <div class="service-info">
+        <div class="service-name">Regular Cleaning</div>
+        <div class="service-desc">Keep your home fresh with daily or weekly cleaning — floors, dishes, dusting and more.</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔍</div>
+      <div class="service-info">
+        <div class="service-name">Deep Cleaning</div>
+        <div class="service-desc">A thorough clean of hidden spots — under furniture, inside cupboards, behind appliances.</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌸</div>
+      <div class="service-info">
+        <div class="service-name">Spring Cleaning</div>
+        <div class="service-desc">A full home refresh. Declutter, reorganize, and clean every corner for a bright new start.</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📦</div>
+      <div class="service-info">
+        <div class="service-name">Move-In / Move-Out</div>
+        <div class="service-desc">Moving in or out? We make your new or old space spotless and ready.</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🍂</div>
+      <div class="service-info">
+        <div class="service-name">Seasonal Cleaning</div>
+        <div class="service-desc">Prepare your home for the next season — fans, heaters, and seasonal items sorted.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-eyebrow">Transparent Pricing</div>
+  <h2 class="section-title">Simple.<br>Honest prices.</h2>
+  <p class="section-sub">All services include our own cleaning materials and equipment.</p>
+
+  <div class="pricing-grid">
+
+    <div class="price-row">
+      <div>
+        <div class="price-type">Regular Cleaning</div>
+        <div class="price-sizes">Small / Few rooms · Medium · Large</div>
+      </div>
+      <div class="price-amount">N$250<br>N$300–400<br>N$450–600</div>
+    </div>
+
+    <div class="price-row">
+      <div>
+        <div class="price-type">Initial / Deep Cleaning</div>
+        <div class="price-sizes">Small · Medium · Large</div>
+      </div>
+      <div class="price-amount">N$500–700<br>N$700–900<br>N$1,000–1,300</div>
+    </div>
+
+    <div class="price-row">
+      <div>
+        <div class="price-type">Spring Cleaning</div>
+        <div class="price-sizes">Small · Medium · Large</div>
+      </div>
+      <div class="price-amount">N$500–800<br>N$800–1,000<br>N$1,000–1,400</div>
+    </div>
+
+    <div class="price-row">
+      <div>
+        <div class="price-type">Move-In / Move-Out</div>
+        <div class="price-sizes">Small · Medium · Large</div>
+      </div>
+      <div class="price-amount">N$700–1,000<br>N$1,000–1,400<br>N$1,400–1,800</div>
+    </div>
+
+    <div class="price-row">
+      <div>
+        <div class="price-type">Seasonal Cleaning</div>
+        <div class="price-sizes">Small · Medium · Large</div>
+      </div>
+      <div class="price-amount">N$300–500<br>N$500–700<br>N$700–900</div>
+    </div>
+
+    <div class="price-row">
+      <div>
+        <div class="price-type">Extra Services</div>
+        <div class="price-sizes">Depending on work required</div>
+      </div>
+      <div class="price-amount">N$100–250</div>
+    </div>
+
+  </div>
+
+  <p class="price-note">⚠️ Price range depends on the condition and size of your home.<br>Regular cleaning excludes materials.</p>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-eyebrow">Why Choose Us</div>
+  <h2 class="section-title">Built on trust.<br>Delivered with care.</h2>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">✨</span>
+      <div class="why-title">Quality Results</div>
+      <div class="why-desc">Clean and healthy environment every time.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🔄</span>
+      <div class="why-title">Consistent</div>
+      <div class="why-desc">Reliable service you can count on regularly.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">⏱️</span>
+      <div class="why-title">Time-Saving</div>
+      <div class="why-desc">Stress-free solution so you focus on life.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🏢</span>
+      <div class="why-title">Homes & Offices</div>
+      <div class="why-desc">Suitable for any space, any size.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="book" id="book">
+  <h2>Ready for a<br>clean home?</h2>
+  <p>Tap below and tell us what you need. We'll confirm your booking and get you sorted fast.</p>
+  <a href="https://wa.me/264816616912?text=Hi!%20I%20want%20to%20book%20a%20cleaning%20service%20%F0%9F%A7%B9%0AType%20of%20cleaning%3A%20%0AHouse%20size%3A%20%0ADate%3A%20" class="btn-white" target="_blank">
+    📲 Book on WhatsApp
+  </a>
+  <span class="book-email">Or email: ngolabranca@gmail.com</span>
+  <span class="book-email" style="margin-top:0.3rem;">📞 0816616912 / 0857936076</span>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mana Branca Cleaning Services</div>
+  <div class="footer-sub">Rundu, Namibia · <a href="tel:0816616912">0816616912</a></div>
+  <div class="powered">Powered by <a href="https://allinone-trust-live.vercel.app">allinone trust</a> 🇳🇦</div>
+</footer>
+
+</body>
+</html>
